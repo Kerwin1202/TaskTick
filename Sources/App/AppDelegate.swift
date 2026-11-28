@@ -162,9 +162,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Surface the SwiftUI main window. SwiftUI's `Window(id:)` destroys its
     /// NSWindow on close, so we can't just call `makeKeyAndOrderFront` on a
     /// stale reference — we need `openWindow` to resurrect it. The action is
-    /// captured by MainWindowView at first appear and stashed in
-    /// `WindowOpener.shared`. The activation+raise step runs after a tick so
-    /// SwiftUI has time to install the new NSWindow into the window list.
+    /// registered from the App scene and stashed in `WindowOpener.shared`.
+    /// The activation+raise step runs after a tick so SwiftUI has time to
+    /// install the new NSWindow into the window list.
     @MainActor
     static func bringMainWindowForward() {
         NSApp.setActivationPolicy(.regular)

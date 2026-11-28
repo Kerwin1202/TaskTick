@@ -90,7 +90,7 @@ struct TaskTickApp: App {
     }()
 
     var body: some Scene {
-        let _ = configureLogWindowOpener()
+        let _ = configureWindowOpeners()
 
         // Main window
         Window(L10n.tr("app.name"), id: "main") {
@@ -204,8 +204,13 @@ struct TaskTickApp: App {
     }
 
 
-    private func configureLogWindowOpener() {
+    private func configureWindowOpeners() {
         let action = openWindow
+        // Register this at the App scene level so Quick Launcher can open the
+        // main window even when MainWindowView has never appeared this session.
+        WindowOpener.shared.openMain = {
+            action(id: "main")
+        }
         WindowOpener.shared.openLogs = {
             NSApp.setActivationPolicy(.regular)
             action(id: "logs")
